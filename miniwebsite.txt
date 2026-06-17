@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendCart | Online Shopping</title>
+
+<style>
+html{
+scroll-behavior:smooth;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* HEADER */
+header{
+background:#222;
+color:white;
+padding:16px 32px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:16px;
+}
+
+/* HERO */
+.hero{
+background:linear-gradient(135deg,#4CAF50,#2E7D32);
+color:white;
+text-align:center;
+padding:100px 20px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.shop-btn{
+display:inline-block;
+padding:14px 30px;
+background:white;
+color:#4CAF50;
+font-weight:bold;
+text-decoration:none;
+border-radius:30px;
+transition:0.3s;
+}
+
+.shop-btn:hover{
+transform:scale(1.05);
+background:#f1f1f1;
+}
+
+/* CONTAINER */
+.container{
+padding:20px;
+}
+
+/* FILTERS */
+.filters{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+.filters input,
+.filters select{
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* PRODUCTS */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card p{
+color:green;
+font-size:18px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px 15px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#388E3C;
+}
+
+/* CART */
+#cart{
+margin-top:40px;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #ddd;
+}
+
+/* CONTACT */
+.contact{
+margin-top:40px;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+.contact input,
+.contact textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+/* FOOTER */
+footer{
+margin-top:40px;
+background:#222;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero h1{
+font-size:32px;
+}
+header{
+flex-direction:column;
+gap:10px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>TrendCart</h2>
+<nav>
+<a href="#">Home</a>
+<a href="#productsSection">Products</a>
+<a href="#cart">Cart</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Welcome to TrendCart</h1>
+<p>Shop Smart, Live Better</p>
+<a href="#productsSection" class="shop-btn">Shop Now</a>
+</section>
+
+<!-- PRODUCTS -->
+<div class="container">
+
+<h2 id="productsSection">Products</h2>
+
+<div class="filters">
+<input type="text" id="search" placeholder="Search products">
+
+<select id="category">
+<option value="all">All Categories</option>
+<option value="Electronics">Electronics</option>
+<option value="Fashion">Fashion</option>
+</select>
+</div>
+
+<div class="products" id="products"></div>
+
+<!-- CART -->
+<div id="cart">
+<h2>Shopping Cart</h2>
+<div id="cartItems"></div>
+<h3 id="total">Total: ₹0</h3>
+</div>
+
+<!-- CONTACT -->
+<div class="contact" id="contact">
+<h2>Contact Us</h2>
+
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Message"></textarea>
+
+<button>Send Message</button>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+<h3>TrendCart</h3>
+<p>Shop Smart, Live Better</p>
+<p>© 2026 TrendCart. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products = [
+{
+id:1,
+name:"Wireless Headphones",
+price:2999,
+category:"Electronics",
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+},
+{
+id:2,
+name:"Smart Watch",
+price:4999,
+category:"Electronics",
+image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+},
+{
+id:3,
+name:"Running Shoes",
+price:1999,
+category:"Fashion",
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+},
+{
+id:4,
+name:"T-Shirt",
+price:999,
+category:"Fashion",
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayProducts(items){
+const container = document.getElementById("products");
+container.innerHTML = "";
+
+items.forEach(product=>{
+container.innerHTML += `
+<div class="card">
+<img src="${product.image}">
+<h3>${product.name}</h3>
+<p>₹${product.price}</p>
+<button onclick="addToCart(${product.id})">Add To Cart</button>
+</div>
+`;
+});
+}
+
+function addToCart(id){
+const product = products.find(p => p.id === id);
+cart.push(product);
+localStorage.setItem("cart", JSON.stringify(cart));
+renderCart();
+alert("Added to cart");
+}
+
+function renderCart(){
+const cartItems = document.getElementById("cartItems");
+cartItems.innerHTML = "";
+
+let total = 0;
+
+cart.forEach(item=>{
+total += item.price;
+
+cartItems.innerHTML += `
+<div class="cart-item">
+<span>${item.name}</span>
+<span>₹${item.price}</span>
+</div>
+`;
+});
+
+document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+function filterProducts(){
+const search = document.getElementById("search").value.toLowerCase();
+const category = document.getElementById("category").value;
+
+const filtered = products.filter(p=>{
+return (
+p.name.toLowerCase().includes(search) &&
+(category === "all" || p.category === category)
+);
+});
+
+displayProducts(filtered);
+}
+
+document.getElementById("search").addEventListener("input", filterProducts);
+document.getElementById("category").addEventListener("change", filterProducts);
+
+displayProducts(products);
+renderCart();
+</script>
+
+</body>
+</html>

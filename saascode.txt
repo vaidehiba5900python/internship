@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management SaaS Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+    background:#f4f6f9;
+    color:#222;
+    transition:0.3s;
+}
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.sidebar{
+    width:250px;
+    background:#1f2937;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:12px;
+    margin-bottom:10px;
+    background:#374151;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.sidebar ul li:hover{
+    background:#4b5563;
+}
+
+.main{
+    flex:1;
+    padding:20px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.btn{
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:5px;
+    background:#2563eb;
+    color:white;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dark .card{
+    background:#1e1e1e;
+}
+
+.section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dark .section{
+    background:#1e1e1e;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table th,table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+.dark table th,
+.dark table td{
+    border-color:#444;
+}
+
+input,select{
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+.notification{
+    background:#22c55e;
+    color:white;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:5px;
+    display:none;
+}
+
+.analytics{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.chart{
+    flex:1;
+    min-width:250px;
+    height:200px;
+    background:linear-gradient(
+        to top,
+        #2563eb 20%,
+        #60a5fa 40%,
+        #93c5fd 70%
+    );
+    border-radius:10px;
+}
+
+@media(max-width:768px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .topbar{
+        gap:10px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Employee SaaS</h2>
+
+    <ul>
+        <li onclick="showSection('dashboard')">Dashboard</li>
+        <li onclick="showSection('employees')">Employees</li>
+        <li onclick="showSection('analytics')">Analytics</li>
+        <li onclick="showSection('settings')">Settings</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Employee Management Dashboard</h1>
+        <button class="btn" onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="page">
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Employees</h3>
+                <h2 id="employeeCount">4</h2>
+            </div>
+
+            <div class="card">
+                <h3>Departments</h3>
+                <h2>3</h2>
+            </div>
+
+            <div class="card">
+                <h3>Projects</h3>
+                <h2>12</h2>
+            </div>
+
+            <div class="card">
+                <h3>Attendance</h3>
+                <h2>95%</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Employees -->
+    <div id="employees" class="page section" style="display:none">
+
+        <h2>Employee Management</h2>
+
+        <input type="text" id="name" placeholder="Employee Name">
+
+        <select id="department">
+            <option>HR</option>
+            <option>IT</option>
+            <option>Finance</option>
+        </select>
+
+        <button class="btn" onclick="addEmployee()">
+            Add Employee
+        </button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+
+            <tbody id="employeeTable">
+                <tr>
+                    <td>John</td>
+                    <td>IT</td>
+                </tr>
+
+                <tr>
+                    <td>Sarah</td>
+                    <td>HR</td>
+                </tr>
+
+                <tr>
+                    <td>David</td>
+                    <td>Finance</td>
+                </tr>
+
+                <tr>
+                    <td>Emma</td>
+                    <td>IT</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- Analytics -->
+    <div id="analytics" class="page section" style="display:none">
+
+        <h2>Analytics</h2>
+
+        <div class="analytics">
+
+            <div>
+                <h3>Employee Growth</h3>
+                <div class="chart"></div>
+            </div>
+
+            <div>
+                <h3>Department Performance</h3>
+                <div class="chart"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="page section" style="display:none">
+
+        <h2>Settings</h2>
+
+        <label>Company Name</label>
+        <input type="text" value="My Company">
+
+        <label>Email Notifications</label>
+        <select>
+            <option>Enabled</option>
+            <option>Disabled</option>
+        </select>
+
+        <button class="btn" onclick="saveSettings()">
+            Save Settings
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function showSection(id){
+
+    let pages=document.querySelectorAll('.page');
+
+    pages.forEach(page=>{
+        page.style.display='none';
+    });
+
+    document.getElementById(id).style.display='block';
+}
+
+function toggleDarkMode(){
+    document.body.classList.toggle('dark');
+}
+
+function notify(message){
+
+    let box=document.getElementById('notification');
+
+    box.innerText=message;
+    box.style.display='block';
+
+    setTimeout(()=>{
+        box.style.display='none';
+    },3000);
+}
+
+function addEmployee(){
+
+    let name=document.getElementById('name').value;
+    let dept=document.getElementById('department').value;
+
+    if(name===""){
+        alert("Enter employee name");
+        return;
+    }
+
+    let row=
+    `<tr>
+        <td>${name}</td>
+        <td>${dept}</td>
+    </tr>`;
+
+    document.getElementById('employeeTable')
+    .innerHTML += row;
+
+    let count=
+    document.getElementById('employeeTable')
+    .rows.length;
+
+    document.getElementById('employeeCount')
+    .innerText=count;
+
+    document.getElementById('name').value="";
+
+    notify("Employee Added Successfully");
+}
+
+function saveSettings(){
+    notify("Settings Saved");
+}
+
+</script>
+
+</body>
+</html>
